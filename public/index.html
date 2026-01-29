@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Village Helper AI Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1>🏘️ Village Helper AI</h1>
+                <p>Your AI assistant for solving village problems and finding solutions</p>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be dynamically added here -->
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="messageInput" placeholder="Describe your village problem or issue..." maxlength="500">
+                    <button id="sendButton">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="help-categories">
+            <h3>I can help with:</h3>
+            <div class="categories">
+                <span class="category" onclick="suggestMessage('I have crop pest problems')">🌾 Agriculture</span>
+                <span class="category" onclick="suggestMessage('We need clean water supply')">💧 Water Issues</span>
+                <span class="category" onclick="suggestMessage('Need medical help in village')">🏥 Health</span>
+                <span class="category" onclick="suggestMessage('Children need better education')">📚 Education</span>
+                <span class="category" onclick="suggestMessage('Road needs repair')">🛣️ Infrastructure</span>
+                <span class="category" onclick="suggestMessage('Need job opportunities')">💼 Economic</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
